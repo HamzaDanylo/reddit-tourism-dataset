@@ -1,0 +1,13 @@
+duckdb
+pandas
+pyarrow
+zstandard
+numpy
+matplotlib
+seaborn
+scipy
+scikit-learn
+google-genai
+pydantic
+tqdm
+jupyter
