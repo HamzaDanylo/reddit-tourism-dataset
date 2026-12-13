@@ -141,3 +141,17 @@ WIKI_NEWS_DATES = (
 
 def pseudonym(author):
     return hashlib.sha256(str(author).encode("utf-8")).hexdigest()[:12]
+
+PLACEBO_LOOKBACK_DAYS = 31
+PLACEBO_HORIZON_DAYS = 60
+PLACEBO_COHORTS = {
+    "got": ("gameofthrones",),
+    "chernobyl_place": ("chernobyl",),
+}
+PLACEBO_WINDOWS = {
+    ("got", 2018): ("2018-06-01", "2018-09-01", "2018-10-31"),
+    ("got", 2019): ("2019-04-14", "2019-09-01", "2019-10-31"),
+    ("chernobyl_place", 2018): ("2018-06-01", "2018-09-01", "2018-10-31"),
+    ("chernobyl_place", 2019): ("2019-05-06", "2019-09-01", "2019-10-31"),
+}
+PLACEBO_CALENDAR_CHECK_2019 = ("2019-06-01", "2019-09-01", "2019-10-31")

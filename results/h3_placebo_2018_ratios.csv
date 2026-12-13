@@ -1,0 +1,4 @@
+analysis,cohort,rr_ratio_2019_over_2018,low,high,p_two_sided
+main,got,0.7416,0.6369,0.8635,0.0001
+calendar_jun_aug_2019,got,1.0082,0.8369,1.2145,0.9317
+2019_without_2018_authors,got,0.7275,0.6233,0.8492,0.0001
