@@ -1,0 +1,16 @@
+scheme,group,n,agreement,kappa,kappa_lo,kappa_hi
+is_place_mention,all,130,0.769,0.223,0.028,0.421
+is_place_mention,chernobyl,80,0.8,0.249,-0.006,0.491
+is_place_mention,dubrovnik,50,0.72,0.186,-0.119,0.502
+is_place_mention,period_baseline,65,0.785,0.186,-0.102,0.472
+is_place_mention,period_post,65,0.754,0.249,-0.021,0.496
+intent_5,all,130,0.592,0.471,0.355,0.576
+intent_5,chernobyl,80,0.688,0.586,0.454,0.712
+intent_5,dubrovnik,50,0.44,0.291,0.125,0.447
+intent_5,period_baseline,65,0.538,0.404,0.249,0.547
+intent_5,period_post,65,0.646,0.537,0.369,0.675
+tourism_binary,all,130,0.823,0.507,0.309,0.67
+tourism_binary,chernobyl,80,0.888,0.657,0.425,0.844
+tourism_binary,dubrovnik,50,0.72,0.311,0.016,0.579
+tourism_binary,period_baseline,65,0.785,0.364,0.068,0.619
+tourism_binary,period_post,65,0.862,0.635,0.386,0.841

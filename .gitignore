@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.env
+.DS_Store
+*.parquet
+diagnostics/
+
+docs/PROJECT_GUIDE.md
+docs/night_*.md
+docs/new_hypotheses_log.md
+docs/research_*.md
+docs/review_blind.md
+docs/H1_revision.md
+docs/reviews/
+docs/course/
+docs/new_hypotheses_report.md

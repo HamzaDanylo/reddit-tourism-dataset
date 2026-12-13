@@ -1,0 +1,6 @@
+human_agreed,already_visited,logistics_question,planning_to_visit,travel_advice,unrelated
+already_visited,23,0,0,1,0
+logistics_question,0,1,0,0,0
+planning_to_visit,0,1,10,0,1
+travel_advice,3,0,1,17,0
+unrelated,4,3,2,2,8

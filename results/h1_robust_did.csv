@@ -1,0 +1,11 @@
+case,control_group,treated_flag,control_flag,basis,treated_ratio,control_ratio,did_ratio,did_ci_adjusted_low,did_ci_adjusted_high,did_paired_month_ratio,did_paired_month_low,did_paired_month_high,paired_month_n
+chernobyl,cee,chernobyl_main,ctrl_chernobyl_cee_any,authors,1.851,0.999,1.853,1.117,3.075,1.961,0.955,4.027,6
+chernobyl,cee,chernobyl_main,ctrl_chernobyl_cee_any,threads,2.416,1.066,2.266,1.322,3.883,2.177,1.26,3.76,6
+chernobyl,ukraine,chernobyl_main,ctrl_chernobyl_ukraine_any,authors,1.851,2.267,0.817,0.421,1.584,0.8,0.356,1.797,6
+chernobyl,ukraine,chernobyl_main,ctrl_chernobyl_ukraine_any,threads,2.416,2.266,1.066,0.569,1.997,1.008,0.635,1.599,6
+dubrovnik,adriatic,dubrovnik_main,ctrl_dubrovnik_adriatic_any,authors,0.864,0.825,1.047,0.682,1.605,1.033,0.781,1.366,6
+dubrovnik,adriatic,dubrovnik_main,ctrl_dubrovnik_adriatic_any,threads,0.971,0.921,1.054,0.73,1.522,1.056,0.839,1.329,6
+chernobyl,ukraine_exclusive,chernobyl_excl_ua,ctrl_chernobyl_ukraine_excl,authors,1.581,2.328,0.679,0.298,1.551,0.68,0.211,2.196,6
+chernobyl,ukraine_exclusive,chernobyl_excl_ua,ctrl_chernobyl_ukraine_excl,threads,2.028,2.255,0.899,0.4,2.023,0.84,0.327,2.161,6
+dubrovnik,adriatic_exclusive,dubrovnik_main,ctrl_dubrovnik_adriatic_excl,authors,0.864,0.823,1.049,0.672,1.639,1.038,0.726,1.485,6
+dubrovnik,adriatic_exclusive,dubrovnik_main,ctrl_dubrovnik_adriatic_excl,threads,0.971,0.902,1.077,0.737,1.573,1.093,0.88,1.356,6

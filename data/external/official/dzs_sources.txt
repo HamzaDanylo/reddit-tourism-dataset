@@ -1,0 +1,13 @@
+Дата завантаження: 2026-12-09
+Усі дані DZS (Državni zavod za statistiku), комерційне розміщення (komercijalni smještajni objekti), прибуття і ночівлі всього/домаће/інозemні.
+PX-Web API: https://web.dzs.hr/PXWeb/api/v1/hr/Turizam/
+dzs_croatia_monthly.csv : Turizam/Dolasci i noćenja turista u komercijalnim smještajnim objektima/BS_TU11.px (Tablica 1.1, Hrvatska, mjesečno), 2017-2019, без рядка "Ukupno"
+dzs_county_monthly.csv  : ту ж папку, BS_TU12.px (Tablica 1.2, županije, mjesečno), жупанія 19 = Dubrovačko-neretvanska, 2017-2019
+dzs_cities_monthly.csv  : ту ж папку, BS_TU16.px (Tablica 1.6, міста/громади по місяцях), лише 2019 (в таблиці 2019 і 2020); міста: Dubrovnik, Zadar, Split, Pula, Poreč, Rovinj, Medulin, Grad Zagreb + RH + Dubrovačko-neretvanska
+dzs_cities_annual.csv   :
+  2017: SI-1616 "Turizam u 2017." https://web.dzs.hr/Hrv_Eng/publication/2018/SI-1616.pdf (Zagreb і РХ перевірено також проти 190212_stat2018.pdf)
+  2018: SI-1639 "Turizam u 2018." tablica 2.11 https://web.dzs.hr/Hrv_Eng/publication/2019/SI-1639.pdf ; збігається з PX Turizam u primorskim gradovima i općinama/BS_T01.px (2018-2025)
+  2019: PX BS_T01.px та BS_TU16.px
+  Zagreb 2018: https://mint.gov.hr/UserDocsImages/AA_2018_c-dokumenti/190212_stat2018.pdf (та SI-1639)
+  Індекси arrivals_index_prev / nights_index_prev пораховані мною (рік/попередній рік*100, 1 знак); для 2017 порожні (немає 2016).
+Не завантажено / не використано: msi-turizam.xlsx (скачано лише для перевірки, не потрібне); mints.gov.hr з оболонки заблоковано allowlist.

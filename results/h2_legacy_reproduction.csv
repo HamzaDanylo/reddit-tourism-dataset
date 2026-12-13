@@ -1,0 +1,4 @@
+cohort,total_authors,converted,rate_pct,expected_pct,reproduced
+Chernobyl,24414,550.0,2.252805767182764,2.2528,True
+Game of Thrones,267436,4895.0,1.830344456243737,1.8303,True
+Control: r/movies (no Chernobyl),399343,4990.0,1.249552389800247,1.2496,True

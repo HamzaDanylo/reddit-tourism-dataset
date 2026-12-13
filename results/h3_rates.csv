@@ -1,0 +1,7 @@
+case,measure,baseline_author_months,post_author_months,rate_baseline_per_10k,rate_post_per_10k,ratio,ci_adjusted_low,ci_adjusted_high,phi,paired_month_ratio,paired_month_low,paired_month_high
+chernobyl,any_mention,76,153,7.087,13.118,1.851,1.133,3.024,2.466,1.951,0.949,4.012
+chernobyl,is_place_mention,75,144,6.994,12.346,1.765,1.101,2.832,2.22,1.863,0.942,3.687
+chernobyl,tourism,70,126,6.527,10.803,1.655,1.008,2.717,2.228,1.781,0.862,3.678
+dubrovnik,any_mention,560,526,52.218,45.098,0.864,0.656,1.137,4.151,0.853,0.691,1.052
+dubrovnik,is_place_mention,552,517,51.472,44.326,0.861,0.661,1.122,3.795,0.853,0.697,1.043
+dubrovnik,tourism,512,468,47.742,40.125,0.84,0.629,1.123,4.164,0.831,0.657,1.052

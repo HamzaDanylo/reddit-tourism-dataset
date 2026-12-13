@@ -1,0 +1,7 @@
+metric,year,dubrovnik_index,controls_mean_index,controls_min,controls_max,controls,dubrovnik_minus_controls_pp,split_index,zadar_index,dubrovnik_minus_split_pp
+arrivals,2017,,,,,"Zadar,Pula,Poreč,Rovinj,Medulin",,,,
+arrivals,2018,107.7,106.04,100.1,110.8,"Zadar,Pula,Poreč,Rovinj,Medulin",1.66,119.3,106.3,-11.6
+arrivals,2019,113.8,104.8,102.3,109.3,"Zadar,Pula,Poreč,Rovinj,Medulin",9.0,109.5,109.3,4.3
+nights,2017,,,,,"Zadar,Pula,Poreč,Rovinj,Medulin",,,,
+nights,2018,104.4,102.94,99.3,106.4,"Zadar,Pula,Poreč,Rovinj,Medulin",1.46,117.2,101.6,-12.8
+nights,2019,105.8,102.2,98.0,108.5,"Zadar,Pula,Poreč,Rovinj,Medulin",3.6,109.6,108.5,-3.8

@@ -1,0 +1,9 @@
+reference,case,period,n,tp,fp,fn,tn,sensitivity,specificity,precision,f1,sensitivity_low,sensitivity_high,specificity_low,specificity_high
+rater_a,chernobyl,baseline,40,32,6,0,2,1.0,0.25,0.842,0.914,0.893,1.0,0.071,0.591
+rater_a,chernobyl,post,40,29,6,1,4,0.967,0.4,0.829,0.892,0.833,0.994,0.168,0.687
+rater_a,dubrovnik,baseline,25,20,4,0,1,1.0,0.2,0.833,0.909,0.839,1.0,0.036,0.624
+rater_a,dubrovnik,post,25,18,3,0,4,1.0,0.571,0.857,0.923,0.824,1.0,0.25,0.842
+rater_b,chernobyl,baseline,40,33,5,0,2,1.0,0.286,0.868,0.93,0.896,1.0,0.082,0.641
+rater_b,chernobyl,post,40,29,6,3,2,0.906,0.25,0.829,0.866,0.758,0.968,0.071,0.591
+rater_b,dubrovnik,baseline,25,16,8,1,0,0.941,0.0,0.667,0.78,0.73,0.99,0.0,0.324
+rater_b,dubrovnik,post,25,17,4,0,4,1.0,0.5,0.81,0.895,0.816,1.0,0.215,0.785

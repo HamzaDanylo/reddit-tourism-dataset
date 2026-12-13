@@ -1,0 +1,24 @@
+{
+  "downloaded": "2026-12-10",
+  "source": "Wikimedia REST API pageviews per-article, en.wikipedia, all-access, agent=user, daily",
+  "rows": 23465,
+  "title_check_mean_2017": {
+    "Budapest": 4594.6,
+    "Chernobyl_Exclusion_Zone": 644.8,
+    "Chernobyl_disaster": 8985.8,
+    "Dubrovnik": 2059.2,
+    "Game_of_Thrones_(season_8)": 964.3,
+    "Kiev": 2146.8,
+    "Kotor": 587.5,
+    "Kraków": 1927.8,
+    "Lviv": 964.8,
+    "Odessa": 1309.4,
+    "Prague": 4704.5,
+    "Pripyat": 1147.3,
+    "Split,_Croatia": 1004.8,
+    "Valery_Legasov": 24.2
+  },
+  "failed_title_check": [
+    "Valery_Legasov"
+  ]
+}

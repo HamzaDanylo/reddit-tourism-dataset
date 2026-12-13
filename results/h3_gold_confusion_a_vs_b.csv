@@ -1,0 +1,6 @@
+intent_a,already_visited,logistics_question,planning_to_visit,travel_advice,unrelated
+already_visited,24,2,1,4,3
+logistics_question,0,1,0,0,0
+planning_to_visit,4,7,12,1,4
+travel_advice,9,0,2,21,5
+unrelated,2,3,1,5,19

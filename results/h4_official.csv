@@ -1,0 +1,21 @@
+source,area,period,years,ref,target,ratio,metric
+dazv,chernobyl_zone,jan_apr,2018/2017,10188.0,13162.0,1.292,
+dazv,chernobyl_zone,jan_apr,2019/2018,13162.0,23071.0,1.753,
+dazv,chernobyl_zone,mar_apr,2018/2017,8252.0,10494.0,1.272,
+dazv,chernobyl_zone,mar_apr,2019/2018,10494.0,17597.0,1.677,
+dazv,chernobyl_zone,may_oct,2018/2017,30780.0,48379.0,1.572,
+dazv,chernobyl_zone,may_oct,2019/2018,48379.0,84570.0,1.748,
+dazv,chernobyl_zone,jan_dec,2018/2017,46136.0,71869.0,1.558,
+dazv,chernobyl_zone,jan_dec,2019/2018,71869.0,123821.0,1.723,
+dzs_croatia,Republika Hrvatska,may_oct,2019/2018,16124218.0,16775314.0,1.04,arrivals
+dzs_croatia,Republika Hrvatska,march,2019/2018,440270.0,449620.0,1.021,arrivals
+dzs_croatia,Republika Hrvatska,april,2019/2018,950572.0,1105999.0,1.164,arrivals
+dzs_croatia,Republika Hrvatska,may_oct,2019/2018,83591514.0,84673717.0,1.013,nights
+dzs_croatia,Republika Hrvatska,march,2019/2018,1014777.0,943716.0,0.93,nights
+dzs_croatia,Republika Hrvatska,april,2019/2018,2513405.0,2975446.0,1.184,nights
+dzs_county,Dubrovačko-neretvanska županija,may_oct,2019/2018,1751332.0,1880645.0,1.074,arrivals
+dzs_county,Dubrovačko-neretvanska županija,march,2019/2018,46680.0,62231.0,1.333,arrivals
+dzs_county,Dubrovačko-neretvanska županija,april,2019/2018,120231.0,165249.0,1.374,arrivals
+dzs_county,Dubrovačko-neretvanska županija,may_oct,2019/2018,7349125.0,7530248.0,1.025,nights
+dzs_county,Dubrovačko-neretvanska županija,march,2019/2018,111798.0,110854.0,0.992,nights
+dzs_county,Dubrovačko-neretvanska županija,april,2019/2018,368882.0,452780.0,1.227,nights

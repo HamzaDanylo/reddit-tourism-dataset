@@ -1,0 +1,10 @@
+query,contrast,ref_mean,target_mean,ratio,ci_low,ci_high,weeks
+chernobyl_tour,post_vs_baseline,8.259,32.0,3.874,2.205,6.507,27 vs 27
+chernobyl_tour,pre_vs_same_2018,6.75,10.625,1.574,1.5,1.848,8 vs 8
+chernobyl_tour,peak_week,,100.0,,,,2019-06-02
+dubrovnik,post_vs_baseline,72.667,79.593,1.095,0.903,1.342,27 vs 27
+dubrovnik,pre_vs_same_2018,47.5,47.0,0.989,0.989,0.989,4 vs 4
+dubrovnik,peak_week,,100.0,,,,2019-07-28
+dubrovnik_got,post_vs_baseline,44.407,52.889,1.191,0.889,1.489,27 vs 27
+dubrovnik_got,pre_vs_same_2018,19.75,24.0,1.215,1.215,1.215,4 vs 4
+dubrovnik_got,peak_week,,100.0,,,,2019-05-12

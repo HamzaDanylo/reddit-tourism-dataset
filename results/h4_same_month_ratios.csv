@@ -1,0 +1,13 @@
+case,month,reddit_ratio,trends_ratio,official_ratio
+chernobyl,05,2.141,6.633,1.37
+chernobyl,06,6.468,11.333,1.862
+chernobyl,07,0.913,3.291,1.795
+chernobyl,08,2.427,1.755,2.025
+chernobyl,09,1.431,1.824,1.666
+chernobyl,10,1.257,1.778,1.876
+dubrovnik,05,0.866,1.195,
+dubrovnik,06,1.154,1.076,
+dubrovnik,07,0.906,1.019,
+dubrovnik,08,0.62,1.028,
+dubrovnik,09,0.801,1.151,
+dubrovnik,10,0.855,1.14,
