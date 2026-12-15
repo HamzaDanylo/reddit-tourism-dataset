@@ -15,7 +15,7 @@ import config
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--parquet", default=str(config.MASTER_PARQUET))
-parser.add_argument("--db", default="/tmp/h2_work.duckdb")
+parser.add_argument("--db", default=str(config.TMP_DIR / "h2_work.duckdb"))
 parser.add_argument("--stage", choices=["build", "legacy", "analyze", "all"], default="all")
 args = parser.parse_args()
 
@@ -38,7 +38,7 @@ def placeholders(count):
 def connect():
     con = duckdb.connect(args.db)
     con.execute("SET memory_limit='2GB'")
-    con.execute("SET temp_directory='/tmp/duck'")
+    con.execute(f"SET temp_directory='{(config.TMP_DIR / 'duck').as_posix()}'")
     con.execute("SET threads=4")
     parquet_sql = str(Path(args.parquet)).replace("'", "''")
     con.execute(f"CREATE OR REPLACE VIEW reddit AS SELECT * FROM read_parquet('{parquet_sql}')")

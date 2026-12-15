@@ -1,5 +1,6 @@
 import hashlib
 import os
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
@@ -105,8 +106,8 @@ H3_TITLE_CHARS = 300
 H3_LABELS = ("already_visited", "logistics_question", "planning_to_visit", "travel_advice", "unrelated")
 H3_TOURISM_LABELS = ("already_visited", "logistics_question", "planning_to_visit", "travel_advice")
 
-EXTERNAL_CANDIDATES = (DATA_DIR / "external", REPO_ROOT.parent / "parquet_and_ggltrends", Path.home() / "parquet_and_ggltrends")
-EXTERNAL_DIR = Path(os.getenv("EXTERNAL_DIR", next((p for p in EXTERNAL_CANDIDATES if p.exists()), EXTERNAL_CANDIDATES[-1])))
+EXTERNAL_DIR = Path(os.getenv("EXTERNAL_DIR", DATA_DIR / "external"))
+TMP_DIR = Path(os.getenv("TMP_DIR", tempfile.gettempdir()))
 TRENDS_FILES = {
     "chernobyl_tour": "trends_2018_2019/trends_chernobyl_tour.csv",
     "dubrovnik": "trends_2018_2019/trends_dubrovnik.csv",

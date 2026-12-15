@@ -136,7 +136,7 @@ dispersion_rows = robust_rows(
 
 con = duckdb.connect()
 con.execute("SET memory_limit='2GB'")
-con.execute("SET temp_directory='/tmp/duck'")
+con.execute(f"SET temp_directory='{(config.TMP_DIR / 'duck').as_posix()}'")
 parquet_sql = str(Path(args.parquet)).replace("'", "''")
 con.execute(f"CREATE VIEW reddit AS SELECT * FROM read_parquet('{parquet_sql}')")
 total_rows = con.execute("SELECT COUNT(*) FROM reddit").fetchone()[0]

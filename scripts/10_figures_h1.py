@@ -12,7 +12,7 @@ import config
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--monthly-csv", default=str(config.RESULTS_DIR / "h1_monthly.csv"))
-parser.add_argument("--out-dir", default=str(config.REPO_ROOT / "figures" / "revised"))
+parser.add_argument("--out-dir", default=str(config.REPO_ROOT / "figures" / "revised" / "h1"))
 args = parser.parse_args()
 
 out_dir = Path(args.out_dir)

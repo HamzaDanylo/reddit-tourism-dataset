@@ -62,18 +62,36 @@ def fmt(x, d=2):
 
 
 def fig01():
+    did = {(r["case"], r["control_group"], r["basis"]): r for r in M["h1_robust"]["did"]}
+    rates = {(r["case"], r["measure"]): r for r in M["h3"]["rates"]}
+    trends = {(r["query"], r["contrast"]): r for r in M["h4"]["trends"]}
+    coh = pd.read_csv(R / "results/h2_cohorts.csv")
+    coh = coh[(coh.version == "B_new_authors") & (coh.outcome == "tourism_any") & (coh.horizon_days == 60)].set_index(["cohort", "control"])
+    plc = pd.read_csv(R / "results/h3_placebo_2018_ratios.csv").set_index("analysis").loc["calendar_jun_aug_2019"]
+    brk = M["h4"]["dazv_growth_break"]["results"]["main_may_oct"]["break_2019"]
+    cty = M["h4"]["dubrovnik_county_vs_croatia"]["arrivals_2019_vs_2018"]["may_oct"]
+
+    def rt(r):
+        return r["ratio"], r["ci_adjusted_low"], r["ci_adjusted_high"]
+
+    def dd(r):
+        return r["did_ratio"], r["did_ci_adjusted_low"], r["did_ci_adjusted_high"]
+
+    def mh(r):
+        return r.rr_mh, r.rr_mh_low, r.rr_mh_high
+
     rows = [
-        ("H1 Увага", "Reddit: згадки Чорнобиля, 2019 / 2018", 1.851, 1.133, 3.024, BLUE),
-        ("H1 Увага", "Те саме відносно Центральної Європи", 1.853, 1.117, 3.075, BLUE),
-        ("H1 Увага", "Те саме відносно Львова й Одеси", 0.817, 0.421, 1.584, BLUE),
-        ("H1 Увага", "Google Trends «chernobyl tour»", 3.874, 2.205, 6.507, BLUE),
-        ("H1 Увага", "Reddit: згадки Дубровника", 0.864, 0.656, 1.137, ORANGE),
-        ("H2 Намір", "Автори з туристичною згадкою Чорнобиля", 1.655, 1.008, 2.717, BLUE),
-        ("H3 Перехід", "Нові фанати «Чорнобиля» проти кіноглядачів", 1.0245, 0.8075, 1.300, BLUE),
-        ("H3 Перехід", "Нові фанати «Гри престолів» проти кіноглядачів", 1.1089, 1.0307, 1.193, ORANGE),
-        ("H3 Перехід", "«Гра престолів»: 2019 / 2018 (плацебо)", 1.0082, 0.8369, 1.2145, ORANGE),
-        ("H4 Поведінка", "Зона: ріст після прем'єри ÷ ріст до", 0.946, 0.743, 1.204, BLUE),
-        ("H4 Поведінка", "Дубровницька жупанія ÷ уся Хорватія", 1.045, 0.982, 1.113, ORANGE),
+        ("H1 Увага", "Reddit: згадки Чорнобиля, 2019 / 2018", *rt(rates[("chernobyl", "any_mention")]), BLUE),
+        ("H1 Увага", "Те саме відносно Центральної Європи", *dd(did[("chernobyl", "cee", "authors")]), BLUE),
+        ("H1 Увага", "Те саме відносно Львова й Одеси", *dd(did[("chernobyl", "ukraine", "authors")]), BLUE),
+        ("H1 Увага", "Google Trends «chernobyl tour»", *(lambda r: (r["ratio"], r["ci_low"], r["ci_high"]))(trends[("chernobyl_tour", "post_vs_baseline")]), BLUE),
+        ("H1 Увага", "Reddit: згадки Дубровника", *rt(rates[("dubrovnik", "any_mention")]), ORANGE),
+        ("H2 Намір", "Автори з туристичною згадкою Чорнобиля", *rt(rates[("chernobyl", "tourism")]), BLUE),
+        ("H3 Перехід", "Нові фанати «Чорнобиля» проти кіноглядачів", *mh(coh.loc[("chernobyl_show", "control_may")]), BLUE),
+        ("H3 Перехід", "Нові фанати «Гри престолів» проти кіноглядачів", *mh(coh.loc[("got", "control_apr")]), ORANGE),
+        ("H3 Перехід", "«Гра престолів»: 2019 / 2018 (плацебо)", plc.rr_ratio_2019_over_2018, plc.low, plc.high, ORANGE),
+        ("H4 Поведінка", "Зона: ріст після прем'єри ÷ ріст до", brk["post_over_pre_growth"], brk["ci_low"], brk["ci_high"], BLUE),
+        ("H4 Поведінка", "Дубровницька жупанія ÷ уся Хорватія", *cty, ORANGE),
     ]
     fig, ax = plt.subplots(figsize=(6.2, 4.9))
     y = np.arange(len(rows))[::-1].astype(float)
@@ -107,7 +125,7 @@ def fig01():
     ax.plot([], [], "o", color="white", mec=MUTED, label="порожня точка: інтервал містить 1")
     ax.legend(loc="upper center", bbox_to_anchor=(0.2, -0.13), ncol=3, fontsize=7.5)
     ax.set_ylim(y.min() - 1.0, y[0] + 1.1)
-    save(fig, "fig01_chain")
+    save(fig, "fig02_chain")
 
 
 def fig02():
@@ -159,7 +177,7 @@ def fig02():
     ax2.set_xlim(0, 100)
     ax2.axis("off")
     ax2.text(0, 0.62, "16 229 060 записів за групами спільнот", ha="left", va="bottom", fontsize=7.5, color=MUTED)
-    save(fig, "fig02_design")
+    save(fig, "fig01_design")
 
 
 def fig03():
@@ -225,7 +243,7 @@ def fig04():
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Відношення частки авторів зі згадкою, тра–жов 2019 / 2018 (лог. шкала), 95% ДІ")
     ax.text(0.42, y[1], "старт турів", fontsize=7.5, color=MUTED, va="center")
-    ax.text(0.42, np.mean(y[2:4]), "контроль:\nУкраїна", fontsize=7.5, color=INK, va="center")
+    ax.text(0.42, np.mean(y[2:4]), "контроль:\nЛьвів і Одеса", fontsize=7.5, color=INK, va="center")
     ax.text(0.42, np.mean(y[4:8]), "контроль:\nЦентр. Європа", fontsize=7.5, color=MUTED, va="center")
     save(fig, "fig04_h1_controls")
 
@@ -243,17 +261,17 @@ def fig05():
     fig, ax = plt.subplots(figsize=(7.2, 2.6))
     for yr, c, lw in [(2018, GREY, 1.6), (2019, BLUE, 2.2)]:
         s = t[t.week.dt.year == yr]
-        doy = s.week.dt.dayofyear
+        doy = s.week.dt.day_of_year
         ax.plot(doy, s.v, color=c, lw=lw)
-    ax.axvspan(pd.Timestamp("2019-05-01").dayofyear, pd.Timestamp("2019-10-31").dayofyear, color=GRID, alpha=0.5, lw=0)
-    ax.axvline(pd.Timestamp("2019-05-06").dayofyear, color=BLUE, lw=0.9, ls=(0, (3, 2)))
-    ax.text(pd.Timestamp("2019-05-06").dayofyear - 3, 92, "прем'єра", ha="right", fontsize=7.5, color=BLUE)
-    ax.annotate("пік 2 і 9 червня = 100", xy=(pd.Timestamp("2019-06-02").dayofyear, 100), xytext=(200, 88),
+    ax.axvspan(pd.Timestamp("2019-05-01").day_of_year, pd.Timestamp("2019-10-31").day_of_year, color=GRID, alpha=0.5, lw=0)
+    ax.axvline(pd.Timestamp("2019-05-06").day_of_year, color=BLUE, lw=0.9, ls=(0, (3, 2)))
+    ax.text(pd.Timestamp("2019-05-06").day_of_year - 3, 92, "прем'єра", ha="right", fontsize=7.5, color=BLUE)
+    ax.annotate("пік 2 і 9 червня = 100", xy=(pd.Timestamp("2019-06-02").day_of_year, 100), xytext=(200, 88),
                 fontsize=7.5, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
     ax.text(300, 40, "травень–жовтень:\n×3,9 (2,2–6,5)", fontsize=8, color=BLUE, fontweight="bold")
     ax.text(70, 22, "2019", color=BLUE, fontsize=8, fontweight="bold")
     ax.text(70, 1.5, "2018", color=MUTED, fontsize=8)
-    ticks = [pd.Timestamp(f"2019-{m:02d}-01").dayofyear for m in range(1, 13)]
+    ticks = [pd.Timestamp(f"2019-{m:02d}-01").day_of_year for m in range(1, 13)]
     ax.set_xticks(ticks)
     ax.set_xticklabels(MON)
     ax.set_xlim(1, 366)
@@ -314,7 +332,7 @@ def fig07():
     for s in ax.spines.values():
         s.set_visible(False)
     ax.text(5.0, 4.0, "11 з 19 нетуристичних\nзгадок модель назвала\nтуристичними", fontsize=7.5, color=ORANGE, va="center")
-    save(fig, "fig07_h2_confusion")
+    save(fig, "fig12_h2_confusion")
 
 
 def fig08():
@@ -350,7 +368,7 @@ def fig08():
     axes[0].text(0.18, 61, "−6 в. п. (−20…+8)\nз поправкою за А", fontsize=7.5, color=BLUE)
     h, l = axes[1].get_legend_handles_labels()
     axes[1].legend(h, l, loc="lower right", fontsize=7)
-    save(fig, "fig08_h2_share")
+    save(fig, "fig07_h2_share")
 
 
 def fig09():
@@ -381,7 +399,7 @@ def fig09():
     ax.minorticks_off()
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Відношення ризиків Мантеля–Гензеля\n(лог. шкала, 95% ДІ)")
-    save(fig, "fig09_h3_rr")
+    save(fig, "fig08_h3_rr")
 
 
 def fig10():
@@ -402,7 +420,7 @@ def fig10():
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks([1, 0])
     axes[0].set_yticklabels(["пишуть про Чорнобиль\nу туризмі (129)", "пишуть про Львів, Одесу\nчи Краків (674)"], color=INK)
-    save(fig, "fig10_h3_reverse")
+    save(fig, "fig09_h3_reverse")
 
 
 def fig11():
@@ -434,7 +452,7 @@ def fig11():
                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
     ax.text(1.0, 2.55, "відвідувачі: ×1,75 до прем'єри і ×1,75 після", fontsize=8, color=INK, fontweight="bold")
     ax.set_ylabel("ріст до того самого місяця\nпопереднього року (лог. шкала)")
-    save(fig, "fig11_h4_zone")
+    save(fig, "fig10_h4_zone")
 
 
 def fig12():
@@ -459,7 +477,7 @@ def fig12():
     ax.set_yticks([0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5])
     ax.set_yticklabels(["0,8", "0,9", "1", "1,1", "1,2", "1,3", "1,4", "1,5"])
     ax.set_ylabel("ріст приїздів у жупанію ÷\nріст приїздів у Хорватію")
-    save(fig, "fig12_h4_dubrovnik")
+    save(fig, "fig11_h4_dubrovnik")
 
 
 for f in [fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10, fig11, fig12]:
