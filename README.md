@@ -26,12 +26,13 @@
 
 ## Ключові числа
 
-Усі значення з [`results/metrics.json`](results/metrics.json) та CSV у [`results/`](results/). У дужках 95% довірчий інтервал. Рівень значущості α = 0,05.
+Усі значення з [`results/metrics.json`](results/metrics.json) та CSV у [`results/`](results/). У дужках 95% довірчий інтервал. Рівень значущості α = 0,05. Назви ключів у `metrics.json` історичні: `metrics.h2` — це H3 (перехід), а `metrics.h3` — H2 (намір).
 
 | Ланка | Показник | Значення |
 |---|---|---|
 | H1 | Автори туристичних спільнот, що згадали Чорнобиль, травень–жовтень 2019 до 2018 | ×1,85 (1,13–3,02), p = 0,02 |
-| H1 | Те саме відносно міст України (різниця різниць) | ×0,82 (0,42–1,58), p = 0,51 |
+| H1 | Те саме відносно Центральної Європи (заздалегідь обраний контроль, різниця різниць) | ×1,85 (1,12–3,08), p = 0,02 |
+| H1 | Те саме відносно Львова й Одеси (контроль додано після перегляду даних) | ×0,82 (0,42–1,58), p = 0,51 |
 | H1 | Дубровник | ×0,86 (0,66–1,14), p = 0,26 |
 | H1 | Google Trends «chernobyl tour» | ×3,9 (2,2–6,5), p < 0,001 |
 | H1 | Вікіпедія: стаття про аварію проти статті про зону відчуження | ×2,05 (1,74–2,48) |
@@ -63,6 +64,7 @@ requirements.txt       залежності
 scripts/               конвеєр (таблиця нижче)
 results/               усі результати: metrics.json і CSV
 figures/revised/h1/    графіки згадок (H1)
+figures/report/        12 рисунків аналітичного звіту (scripts/24)
 data/external/         Google Trends, Вікіпедія, ДАЗВ, ДЗС
 labeling/              ручна розмітка 130 згадок
 docs/REPORT.md         повний опис методів і результатів
@@ -95,6 +97,7 @@ docs/prereg_visitors_by_country.md   прогноз для перевірки к
 | `17_compute_h4.py` | Google Trends, ДАЗВ, ДЗС | **H4** (і Trends для H1) | `h4_*.csv`, `metrics.h4` |
 | `21_primary_tests.py` | поправка Голма для трьох заздалегідь зареєстрованих тестів | H1, H3 | `metrics.preregistered_summary` |
 | `23_h3_placebo_2018.py` | той самий перехід у 2018 році (плацебо) для r/gameofthrones і r/chernobyl | **H3** | `h3_placebo_2018*.csv`, `metrics.h3_placebo_2018` |
+| `24_report_figures.py` | 12 рисунків аналітичного звіту з `metrics.json` і CSV | усі | `figures/report/*.svg`, `*.png` |
 | `22_p_values.py` | p-значення для оцінок, які скрипти подають лише з інтервалом | усі | `p_values.csv`, `metrics.p_values` |
 
 ## Як відтворити
@@ -125,6 +128,7 @@ python scripts/20_h8_authors.py
 python scripts/21_primary_tests.py
 python scripts/23_h3_placebo_2018.py
 python scripts/22_p_values.py
+python scripts/24_report_figures.py
 ```
 
 Кожен скрипт дописує свій розділ у `results/metrics.json`. Скрипти, яким потрібен датасет Reddit (07, 08, 09, 14, 20, 23), перевіряють кількість рядків і зупиняються, якщо файл інший.
